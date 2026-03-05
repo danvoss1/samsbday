@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 15% 6%;
+    --foreground: 210 20% 90%;
+
+    --card: 240 12% 10%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 240 12% 10%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 170 80% 50%;
+    --primary-foreground: 240 15% 6%;
+
+    --secondary: 280 70% 55%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 240 10% 16%;
+    --muted-foreground: 210 10% 55%;
+
+    --accent: 280 70% 55%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 170 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Game-specific tokens */
+    --fantasy: 170 80% 50%;
+    --fantasy-glow: 160 90% 60%;
+    --fantasy-deep: 175 70% 25%;
+    --fantasy-mist: 170 60% 40%;
+
+    --cyber: 280 70% 55%;
+    --cyber-glow: 290 90% 65%;
+    --cyber-deep: 275 60% 30%;
+    --cyber-neon: 285 100% 70%;
+
+    --fracture: 200 80% 60%;
+    --wall-fantasy: 160 30% 18%;
+    --wall-cyber: 270 30% 18%;
+    --floor-fantasy: 165 25% 12%;
+    --floor-cyber: 275 25% 12%;
+
+    --glass-bg: 240 15% 10%;
+    --glass-border: 240 10% 25%;
+    --glass-shine: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-fantasy {
+    font-family: 'Cinzel', serif;
+  }
+
+  .glass-panel {
+    background: hsl(var(--glass-bg) / 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border) / 0.4);
+    border-radius: var(--radius);
+  }
+
+  .glow-fantasy {
+    box-shadow: 0 0 20px hsl(var(--fantasy) / 0.3), 0 0 60px hsl(var(--fantasy) / 0.1);
+  }
+
+  .glow-cyber {
+    box-shadow: 0 0 20px hsl(var(--cyber) / 0.3), 0 0 60px hsl(var(--cyber) / 0.1);
+  }
+
+  .text-glow-fantasy {
+    text-shadow: 0 0 10px hsl(var(--fantasy) / 0.6), 0 0 30px hsl(var(--fantasy) / 0.3);
+  }
+
+  .text-glow-cyber {
+    text-shadow: 0 0 10px hsl(var(--cyber) / 0.6), 0 0 30px hsl(var(--cyber) / 0.3);
+  }
+
+  .fracture-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--fantasy) / 0.4) 20%,
+      hsl(var(--fracture) / 0.8) 50%,
+      hsl(var(--cyber) / 0.4) 80%,
+      transparent 100%
+    );
+  }
+
+  .split-gradient-text {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--fantasy-glow)) 0%,
+      hsl(var(--fracture)) 50%,
+      hsl(var(--cyber-glow)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fracture-pulse {
+    0%, 100% { opacity: 0.6; transform: scaleX(1); }
+    50% { opacity: 1; transform: scaleX(1.5); }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-1px, -1px); }
+    80% { transform: translate(1px, 1px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes code-reveal {
+    0% { transform: scale(0.5) rotateY(90deg); opacity: 0; }
+    50% { transform: scale(1.1) rotateY(0deg); opacity: 1; }
+    100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+  }
+
+  @keyframes ripple {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  @keyframes drone-fly {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(30px, -15px); }
+    50% { transform: translate(60px, 5px); }
+    75% { transform: translate(30px, 20px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes dragon-fly {
+    0% { transform: translateX(-100%) translateY(0); }
+    50% { transform: translateX(0%) translateY(-20px); }
+    100% { transform: translateX(100%) translateY(0); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-fracture {
+    animation: fracture-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.3s ease-in-out;
+  }
+
+  .animate-code-reveal {
+    animation: code-reveal 0.6s ease-out forwards;
+  }
+
+  .animate-ripple {
+    animation: ripple 0.8s ease-out forwards;
+  }
+}
